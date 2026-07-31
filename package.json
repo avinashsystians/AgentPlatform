@@ -1,0 +1,9 @@
+{
+  "name": "agent-platform",
+  "version": "0.1.0",
+  "description": "AgentPlatform - A welcoming platform for agents",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node src/test.js"
+  }
+}
