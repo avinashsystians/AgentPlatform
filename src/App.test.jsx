@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
 import App from './App';
 
@@ -61,5 +62,40 @@ describe('Landing Page - App Component', () => {
     const landingSection = container.querySelector('.landing-section');
     expect(landingSection).toBeInTheDocument();
     expect(landingSection).toHaveClass('landing-section');
+  });
+
+  test('renders CTA button to navigate to form', () => {
+    render(<App />);
+    const ctaButton = screen.getByRole('button', { name: /Get Started/ });
+    expect(ctaButton).toBeInTheDocument();
+  });
+
+  test('displays user form when CTA button is clicked', async () => {
+    render(<App />);
+    const ctaButton = screen.getByRole('button', { name: /Get Started/ });
+    await userEvent.click(ctaButton);
+
+    expect(screen.getByText('User Information Form')).toBeInTheDocument();
+  });
+
+  test('shows back button when form is displayed', async () => {
+    render(<App />);
+    const ctaButton = screen.getByRole('button', { name: /Get Started/ });
+    await userEvent.click(ctaButton);
+
+    const backButton = screen.getByRole('button', { name: /Back to Home/ });
+    expect(backButton).toBeInTheDocument();
+  });
+
+  test('returns to landing page when back button is clicked', async () => {
+    render(<App />);
+    const ctaButton = screen.getByRole('button', { name: /Get Started/ });
+    await userEvent.click(ctaButton);
+
+    const backButton = screen.getByRole('button', { name: /Back to Home/ });
+    await userEvent.click(backButton);
+
+    expect(screen.getByText('Welcome to AgentPlatform')).toBeInTheDocument();
+    expect(screen.queryByText('User Information Form')).not.toBeInTheDocument();
   });
 });
