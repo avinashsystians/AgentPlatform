@@ -98,4 +98,36 @@ describe('Landing Page - App Component', () => {
     expect(screen.getByText('Welcome to AgentPlatform')).toBeInTheDocument();
     expect(screen.queryByText('User Information Form')).not.toBeInTheDocument();
   });
+
+  test('displays Contact Us button on landing page', () => {
+    render(<App />);
+    const contactButton = screen.getByRole('button', { name: /Contact Us/ });
+    expect(contactButton).toBeInTheDocument();
+  });
+
+  test('navigates to Contact Us page when Contact Us button is clicked', async () => {
+    render(<App />);
+    const contactButton = screen.getByRole('button', { name: /Contact Us/ });
+    await userEvent.click(contactButton);
+
+    expect(screen.getByText('Contact Us')).toBeInTheDocument();
+  });
+
+  test('returns to landing page from Contact Us when back button is clicked', async () => {
+    render(<App />);
+    const contactButton = screen.getByRole('button', { name: /Contact Us/ });
+    await userEvent.click(contactButton);
+
+    const backButton = screen.getByRole('button', { name: /Back to Home/ });
+    await userEvent.click(backButton);
+
+    expect(screen.getByText('Welcome to AgentPlatform')).toBeInTheDocument();
+    expect(screen.queryByText('Contact Us')).not.toBeInTheDocument();
+  });
+
+  test('has two CTA buttons on landing page', () => {
+    render(<App />);
+    const buttons = screen.getAllByRole('button', { name: /Get Started|Contact Us/ });
+    expect(buttons).toHaveLength(2);
+  });
 });

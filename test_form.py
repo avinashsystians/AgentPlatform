@@ -149,7 +149,7 @@ except Exception as e:
     results.add_test("UserInfoForm is imported and integrated in App.jsx", False, str(e))
 
 # Test 10: App.jsx has state management for form toggle
-app_has_state = "useState" in app_content and "showForm" in app_content
+app_has_state = "useState" in app_content and ("showForm" in app_content or "currentPage" in app_content)
 results.add_test(
     "App.jsx has state management for form navigation",
     app_has_state,
