@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import './App.css';
 import UserInfoForm from './UserInfoForm';
+import ContactUs from './ContactUs';
 
 export default function App() {
-  const [showForm, setShowForm] = useState(false);
+  const [currentPage, setCurrentPage] = useState('home');
 
   return (
     <div className="app-container">
@@ -11,7 +12,7 @@ export default function App() {
         <h1 className="app-title">AgentPlatform</h1>
       </header>
       <main className="app-main">
-        {!showForm ? (
+        {currentPage === 'home' ? (
           <section className="landing-section">
             <h2 className="welcome-heading">Welcome to AgentPlatform</h2>
             <p className="welcome-message">
@@ -23,22 +24,40 @@ export default function App() {
               together to deliver exceptional results. Get started today and
               experience the future of automation.
             </p>
-            <button
-              onClick={() => setShowForm(true)}
-              className="cta-button"
-            >
-              Get Started - Fill User Information
-            </button>
+            <div className="button-group">
+              <button
+                onClick={() => setCurrentPage('form')}
+                className="cta-button"
+              >
+                Get Started - Fill User Information
+              </button>
+              <button
+                onClick={() => setCurrentPage('contact')}
+                className="cta-button secondary"
+              >
+                Contact Us
+              </button>
+            </div>
           </section>
-        ) : (
+        ) : currentPage === 'form' ? (
           <div className="form-page">
             <button
-              onClick={() => setShowForm(false)}
+              onClick={() => setCurrentPage('home')}
               className="back-button"
             >
               ← Back to Home
             </button>
             <UserInfoForm />
+          </div>
+        ) : (
+          <div className="form-page">
+            <button
+              onClick={() => setCurrentPage('home')}
+              className="back-button"
+            >
+              ← Back to Home
+            </button>
+            <ContactUs />
           </div>
         )}
       </main>
