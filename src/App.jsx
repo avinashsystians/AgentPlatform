@@ -2,6 +2,7 @@ import { useState } from 'react';
 import './App.css';
 import UserInfoForm from './UserInfoForm';
 import ContactUs from './ContactUs';
+import PrivacyPolicy from './PrivacyPolicy';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState('home');
@@ -49,7 +50,7 @@ export default function App() {
             </button>
             <UserInfoForm />
           </div>
-        ) : (
+        ) : currentPage === 'contact' ? (
           <div className="form-page">
             <button
               onClick={() => setCurrentPage('home')}
@@ -59,10 +60,28 @@ export default function App() {
             </button>
             <ContactUs />
           </div>
+        ) : (
+          <div className="form-page">
+            <button
+              onClick={() => setCurrentPage('home')}
+              className="back-button"
+            >
+              ← Back to Home
+            </button>
+            <PrivacyPolicy />
+          </div>
         )}
       </main>
       <footer className="app-footer">
-        <p>&copy; 2024 AgentPlatform. All rights reserved.</p>
+        <div className="footer-content">
+          <p>&copy; 2024 AgentPlatform. All rights reserved.</p>
+          <button
+            onClick={() => setCurrentPage('privacy')}
+            className="footer-link"
+          >
+            Privacy Policy
+          </button>
+        </div>
       </footer>
     </div>
   );

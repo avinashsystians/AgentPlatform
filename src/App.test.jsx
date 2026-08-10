@@ -130,4 +130,63 @@ describe('Landing Page - App Component', () => {
     const buttons = screen.getAllByRole('button', { name: /Get Started|Contact Us/ });
     expect(buttons).toHaveLength(2);
   });
+
+  test('displays Privacy Policy link in footer', () => {
+    render(<App />);
+    const privacyLink = screen.getByRole('button', { name: /Privacy Policy/ });
+    expect(privacyLink).toBeInTheDocument();
+  });
+
+  test('navigates to Privacy Policy when footer link is clicked', async () => {
+    render(<App />);
+    const privacyLink = screen.getByRole('button', { name: /Privacy Policy/ });
+    await userEvent.click(privacyLink);
+
+    expect(screen.getByText(/Privacy Policy/)).toBeInTheDocument();
+  });
+
+  test('returns to landing page from Privacy Policy when back button is clicked', async () => {
+    render(<App />);
+    const privacyLink = screen.getByRole('button', { name: /Privacy Policy/ });
+    await userEvent.click(privacyLink);
+
+    const backButton = screen.getByRole('button', { name: /Back to Home/ });
+    await userEvent.click(backButton);
+
+    expect(screen.getByText('Welcome to AgentPlatform')).toBeInTheDocument();
+  });
+
+  test('Privacy Policy page renders without errors', async () => {
+    render(<App />);
+    const privacyLink = screen.getByRole('button', { name: /Privacy Policy/ });
+    await userEvent.click(privacyLink);
+
+    const title = screen.getByRole('heading', { name: /Privacy Policy/ });
+    expect(title).toBeInTheDocument();
+  });
+
+  test('Privacy Policy page is accessible via navigation', async () => {
+    render(<App />);
+    const privacyLink = screen.getByRole('button', { name: /Privacy Policy/ });
+    expect(privacyLink).toBeVisible();
+    expect(privacyLink).toBeInTheDocument();
+  });
+
+  test('Privacy Policy page content is displayed and readable', async () => {
+    render(<App />);
+    const privacyLink = screen.getByRole('button', { name: /Privacy Policy/ });
+    await userEvent.click(privacyLink);
+
+    const content = screen.getByText(/committed to protecting your privacy/i);
+    expect(content).toBeVisible();
+  });
+
+  test('footer contains copyright and privacy link', () => {
+    render(<App />);
+    const copyright = screen.getByText(/© 2024 AgentPlatform/i);
+    const privacyLink = screen.getByRole('button', { name: /Privacy Policy/ });
+
+    expect(copyright).toBeInTheDocument();
+    expect(privacyLink).toBeInTheDocument();
+  });
 });
